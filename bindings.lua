@@ -1,3 +1,9 @@
+hl.bind("SUPER + SHIFT + P", function()
+  require("monitors.init").runupdates()
+end, { description = "Update monitors" })
+
+
+
 hl.bind("SUPER + R", hl.dsp.exec_cmd("omarchy-launch-walker"), { description = "Launch apps" })
 hl.bind("SUPER + ALT + RETURN",
   hl.dsp.exec_cmd("uwsm-app -- xdg-terminal-exec --dir=\"$(omarchy-cmd-terminal-cwd)\" tmux new"),
@@ -235,57 +241,57 @@ hl.bind("SUPER + code:20", function()
 
 -- TODO: Consider making this a sub-map instead of within the main map
 hl.bind("SUPER + SHIFT + code:10", function()
-    hl.dispatch(hl.dsp.window.move({ workspace = 1 }))
+    hl.dispatch(hl.dsp.window.move({ workspace = 1, follow = false }))
   end,
   { description = "Switch to special workspace" }
 )
 hl.bind("SUPER + SHIFT + code:11", function()
-    hl.dispatch(hl.dsp.window.move({ workspace = 2 }))
+    hl.dispatch(hl.dsp.window.move({ workspace = 2, follow = false }))
   end,
   { description = "Switch to special workspace" }
 )
 hl.bind("SUPER + SHIFT + code:12", function()
-    hl.dispatch(hl.dsp.window.move({ workspace = 3 }))
+    hl.dispatch(hl.dsp.window.move({ workspace = 3, follow = false }))
   end,
   { description = "Switch to special workspace" }
 )
 hl.bind("SUPER + SHIFT + code:13", function()
-    hl.dispatch(hl.dsp.window.move({ workspace = 4 }))
+    hl.dispatch(hl.dsp.window.move({ workspace = 4, follow = false }))
   end,
   { description = "Switch to special workspace" }
 )
 hl.bind("SUPER + SHIFT + code:14", function()
-    hl.dispatch(hl.dsp.window.move({ workspace = 5 }))
+    hl.dispatch(hl.dsp.window.move({ workspace = 5, follow = false }))
   end,
   { description = "Switch to special workspace" }
 )
 hl.bind("SUPER + SHIFT + code:15", function()
-    hl.dispatch(hl.dsp.window.move({ workspace = 6 }))
+    hl.dispatch(hl.dsp.window.move({ workspace = 6, follow = false }))
   end,
   { description = "Switch to special workspace" }
 )
 hl.bind("SUPER + SHIFT + code:16", function()
-    hl.dispatch(hl.dsp.window.move({ workspace = 7 }))
+    hl.dispatch(hl.dsp.window.move({ workspace = 7, follow = false }))
   end,
   { description = "Switch to special workspace" }
 )
 hl.bind("SUPER + SHIFT + code:17", function()
-    hl.dispatch(hl.dsp.window.move({ workspace = 8 }))
+    hl.dispatch(hl.dsp.window.move({ workspace = 8, follow = false }))
   end,
   { description = "Switch to special workspace" }
 )
 hl.bind("SUPER + SHIFT + code:18", function()
-    hl.dispatch(hl.dsp.window.move({ workspace = 9 }))
+    hl.dispatch(hl.dsp.window.move({ workspace = 9, follow = false }))
   end,
   { description = "Switch to special workspace" }
 )
 hl.bind("SUPER + SHIFT + code:19", function()
-    hl.dispatch(hl.dsp.window.move({ workspace = 10 }))
+    hl.dispatch(hl.dsp.window.move({ workspace = 10, follow = false }))
   end,
   { description = "Switch to special workspace" }
 )
 hl.bind("SUPER + SHIFT + code:20", function()
-    hl.dispatch(hl.dsp.window.move({ workspace = "special" }))
+    hl.dispatch(hl.dsp.window.move({ workspace = "special", follow = false }))
   end,
   { description = "Switch to special workspace" }
 )
@@ -305,7 +311,7 @@ hl.bind("SUPER + Q", function()
 
 
 hl.bind("CTRL + ALT + L",
-  hl.dsp.exec_cmd("omarchy-lock-screen"),
+  hl.dsp.exec_cmd("omarchy-system-lock"),
   { description = "Lock screen" }
 )
 

@@ -11,13 +11,14 @@
 ---@field pos string?
 ---@field scale number?
 ---@field disabled boolean?
+---@field workspaces table?
 
 ---@class MonitorConfigGroup
 ---@field name string
 ---@field configs table<MonitorConfig>
 
 ---@type table<MonitorConfigGroup>
-local configs = {
+return {
   {
     name = "work",
     configs = {
@@ -29,9 +30,13 @@ local configs = {
         },
         output = nil,
         mode = "preferred",
-        pos = "0x0",
-        scale = 1.88,
-        disabled = false
+        pos = "auto",
+        scale = 1.5,
+        -- scale = 1,
+        disabled = false,
+        workspaces = {
+          "1", "2", "3", "4", "5"
+        }
       },
       {
         name = "builtin",
@@ -41,9 +46,12 @@ local configs = {
         },
         output = nil,
         mode = "preferred",
-        pos = "auto-right",
+        pos = "auto-up",
         scale = 1.6,
-        disabled = false
+        disabled = false,
+        workspaces = {
+          "6", "7", "8", "9", '10'
+        }
       },
     }
   },
@@ -60,8 +68,31 @@ local configs = {
         mode = "highrr",
         pos = "0x0",
         scale = 1,
-        disabled = false
+        disabled = false,
+        workspaces = {
+          "1", "2", "3", "4", "5"
+        }
       },
+      {
+        name = "builtin",
+        identifier = {
+          key = "model",
+          value = "0x0BC9",
+        },
+        output = nil,
+        mode = "preferred",
+        pos = "auto-right",
+        scale = 1.6,
+        disabled = false,
+        workspaces = {
+          "6", "7", "8", "9", '10'
+        }
+      },
+    }
+  },
+  {
+    name = "solo",
+    configs = {
       {
         name = "builtin",
         identifier = {
@@ -77,47 +108,3 @@ local configs = {
     }
   },
 }
-
-local chooseconfig = function()
-  -- determine which config is the correct one by setting a confidence score for each config based on the current monitors and the ones specified in the config
-  local c = { config = nil, score = 0 }
-  for confi, config in ipairs(configs) do
-    local score = 0
-    for _, monitor in ipairs(hl.get_monitors()) do
-      for _, mon in ipairs(config.configs) do
-        if monitor[mon.identifier.key] == mon.identifier.value then
-          score = score + 1
-          config.configs[confi].output = monitor.name
-        elseif not mon.optional then
-          score = score - 1
-        end
-      end
-    end
-    if score > c.score then
-      c = {
-        config = config,
-        score = score
-      }
-    end
-  end
-  return c
-end
-
-local updatemonitors = function()
-  local c = chooseconfig()
-  if c.config then
-    for _, config in ipairs(c.config.configs) do
-      hl.monitor({
-        output = config.output,
-        mode = config.mode,
-        pos = config.pos,
-        scale = config.scale,
-        disabled = config.disabled,
-      })
-    end
-  end
-end
-
-hl.on("monitor.added", function()
-  updatemonitors()
-end)
