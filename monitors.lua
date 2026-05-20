@@ -62,6 +62,7 @@ local chooseconfig = function()
 end
 
 local updatemonitors = function()
+  log("Updating monitors")
   local c = chooseconfig()
   if not c then
     return
@@ -92,9 +93,8 @@ end
 M.runupdates = function()
   hyprctl.pull_monitors_data()
   hl.timer(function()
-    log("Updating monitors")
     updatemonitors()
-  end, { type = "oneshot", timeout = 50 })
+  end, { type = "oneshot", timeout = 100 })
 end
 
 return M

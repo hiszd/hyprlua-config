@@ -1,5 +1,5 @@
 hl.bind("SUPER + SHIFT + P", function()
-  require("monitors.init").runupdates()
+  require("monitors").runupdates()
 end, { description = "Update monitors" })
 
 

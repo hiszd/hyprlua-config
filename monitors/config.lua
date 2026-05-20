@@ -47,7 +47,7 @@ return {
         output = nil,
         mode = "preferred",
         pos = "auto-up",
-        scale = 1.6,
+        scale = 1.4,
         disabled = false,
         workspaces = {
           "6", "7", "8", "9", '10'
@@ -102,7 +102,7 @@ return {
         output = nil,
         mode = "preferred",
         pos = "auto-right",
-        scale = 1.6,
+        scale = 1.33,
         disabled = false
       },
     }

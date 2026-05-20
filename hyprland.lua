@@ -11,8 +11,9 @@ hl.config({
   }
 })
 
-require("bindings")
-require("looknfeel")
-require("input")
 require("autostart")
-require("monitors.init")
+require("bindings")
+require("events")
+require("input")
+require("looknfeel")
+require("monitors")

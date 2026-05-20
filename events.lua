@@ -1,14 +1,16 @@
-local mons = require("monitors.init")
+local mon = require("monitors")
 
 hl.on("monitor.added", function()
-  mons.runupdates()
+  mon.runupdates()
 end)
 
 hl.on("monitor.removed", function()
-  mons.runupdates()
+  mon.runupdates()
 end)
 
 hl.on("config.reloaded", function()
-  mons.runupdates()
-  hl.exec_cmd("omarchy-restart-waybar")
+  mon.runupdates()
+  hl.timer(function()
+    hl.exec_cmd("omarchy-restart-waybar")
+  end, { type = "oneshot", timeout = 200 })
 end)
