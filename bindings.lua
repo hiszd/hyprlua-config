@@ -30,14 +30,14 @@ hl.bind("SUPER + SHIFT + M",
   { description = "Music" }
 )
 hl.bind("SUPER + SHIFT + N",
-  hl.dsp.exec_cmd("omarchy-launch-editor"),
-  { description = "Editor" }
+  hl.dsp.exec_cmd("qs -c jimallen ipc call workspaceBar editCurrentWorkspace"),
+  { description = "Rename workspace" }
 )
 hl.bind("SUPER + SHIFT + T",
   hl.dsp.exec_cmd("omarchy-launch-tui btop"),
   { description = "Activity" }
 )
-hl.bind("SUPER + SHIFT + D",
+hl.bind("SUPER + ALT + D",
   hl.dsp.exec_cmd("omarchy-launch-tui lazydocker"),
   { description = "Docker" }
 )
@@ -76,6 +76,10 @@ hl.bind("SUPER + SHIFT + G",
 )
 hl.bind("SUPER + SHIFT + SLASH",
   hl.dsp.exec_cmd(""),
+  { description = "Passwords" }
+)
+hl.bind("SUPER + CTRL + A",
+  hl.dsp.exec_cmd("omarchy-launch-audio"),
   { description = "Passwords" }
 )
 
@@ -340,3 +344,20 @@ hl.bind("SUPER + ALT + S", function()
   end,
   { description = "Toggle screensaver" }
 )
+
+hl.bind("XF86PowerOff", function()
+    hl.exec_cmd("omarchy-menu system")
+  end,
+  { description = "Power menu" })
+
+hl.bind("switch:Lid Switch", function()
+  hl.exec_cmd("/home/zion/.config/hypr/scripts/lid_switch.sh")
+end, { locked = true })
+
+hl.bind("SUPER + ALT + N", function()
+  hl.exec_cmd("swaync-client -t -sw")
+end, { description = "Show notifications", group = "omarchy" })
+
+hl.bind("SUPER + ALT + R", function()
+  hl.exec_cmd("hyprctl reload")
+end, { description = "Reload Hyprland", group = "hyprland" })
