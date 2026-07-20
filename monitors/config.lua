@@ -65,9 +65,9 @@ return {
           value = "67YGV98NADHS",
         },
         output = nil,
-        mode = "highrr",
+        mode = "preferred",
         pos = "auto",
-        scale = 1.6,
+        scale = 1.33,
         -- scale = 1,
         disabled = false,
         workspaces = {
