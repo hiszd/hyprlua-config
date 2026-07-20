@@ -14,28 +14,16 @@ local configs = require("monitors.config")
 
 local M = {}
 
-local chooseconfig = function()
-  -- determine which config is the correct one by setting a confidence score for each config based on the current monitors and the ones specified in the config
+local chooseconfig = function(mons)
   local c = { config = nil, score = 0 }
-  ---@type table<{config: string, score: number}>
   local scoring = {}
   for confi, config in ipairs(configs) do
     local sc = 0
-    local mons, err = hyprctl.get_monitors_data()
-    -- log(inspect(mons))
-    if not mons then
-      log("Failed to get monitors: " .. err)
-      return nil
-    end
     for moni, mon in ipairs(config.configs) do
       local found = false
       for _, monitor in ipairs(mons) do
         local val = monitor[mon.identifier.key]
-        if not val then
-          log("Monitor " .. monitor.name .. " doesn't have key " .. mon.identifier.key)
-        end
-        log("Monitor key " .. mon.identifier.key .. " \"" .. (val or "nil") .. "\" == \"" .. mon.identifier.value .. "\"")
-        if string.match(val, mon.identifier.value) then
+        if val and string.match(val, mon.identifier.value) then
           log("Monitor " .. monitor.name .. " matches config " .. mon.name)
           found = true
           configs[confi].configs[moni].output = monitor.name
@@ -61,12 +49,24 @@ local chooseconfig = function()
   return c
 end
 
-local updatemonitors = function()
-  log("Updating monitors")
-  local c = chooseconfig()
-  if not c then
+local try_updatemonitors = function(attempt)
+  attempt = attempt or 1
+
+  local mons, err = hyprctl.get_monitors_data()
+  if not mons then
+    if attempt < 20 then
+      log("Monitor data not ready (attempt " .. attempt .. "), retrying...")
+      hl.timer(function()
+        try_updatemonitors(attempt + 1)
+      end, { type = "oneshot", timeout = 100 })
+      return
+    end
+    log("Failed to get monitors after 20 attempts: " .. err)
+    pending = false
     return
   end
+
+  local c = chooseconfig(mons)
   log("Using config: " .. inspect(c))
   if c.config then
     for _, config in ipairs(c.config.configs) do
@@ -88,12 +88,16 @@ local updatemonitors = function()
       end
     end
   end
+  pending = false
 end
 
+local pending = false
 M.runupdates = function()
+  if pending then return end
+  pending = true
   hyprctl.pull_monitors_data()
   hl.timer(function()
-    updatemonitors()
+    try_updatemonitors(1)
   end, { type = "oneshot", timeout = 100 })
 end
 

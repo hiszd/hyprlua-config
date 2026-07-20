@@ -61,7 +61,7 @@ M.pull_monitors_data = function()
   -- This creates /tmp/monitors.json instantly in the background
   local sig = os.getenv("HYPRLAND_INSTANCE_SIGNATURE")
   local cmd = string.format(
-    "rm /tmp/monitors.json; HYPRLAND_INSTANCE_SIGNATURE=%s hyprctl -j monitors >> /tmp/monitors.json &", sig)
+    "HYPRLAND_INSTANCE_SIGNATURE=%s hyprctl -j monitors > /tmp/monitors.json.tmp && mv /tmp/monitors.json.tmp /tmp/monitors.json &", sig)
   os.execute(cmd)
 end
 
