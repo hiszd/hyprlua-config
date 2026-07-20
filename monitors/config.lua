@@ -29,9 +29,9 @@ return {
           value = "DELL S2725QC",
         },
         output = nil,
-        mode = "preferred",
+        mode = "highrr",
         pos = "auto",
-        scale = 1.5,
+        scale = 1.6,
         -- scale = 1,
         disabled = false,
         workspaces = {
@@ -47,12 +47,68 @@ return {
         output = nil,
         mode = "preferred",
         pos = "auto-up",
-        scale = 1.4,
+        scale = 1.33,
         disabled = false,
         workspaces = {
           "6", "7", "8", "9", '10'
         }
       },
+    }
+  },
+  {
+    name = "work-carl",
+    configs = {
+      {
+        name = "work",
+        identifier = {
+          key = "serial",
+          value = "67YGV98NADHS",
+        },
+        output = nil,
+        mode = "highrr",
+        pos = "auto",
+        scale = 1.6,
+        -- scale = 1,
+        disabled = false,
+        workspaces = {
+          "1", "2", "3", "4", "5"
+        }
+      },
+      {
+        name = "builtin",
+        identifier = {
+          key = "model",
+          value = "0x0BC9",
+        },
+        output = nil,
+        mode = "preferred",
+        pos = "auto-left",
+        scale = 1.6,
+        disabled = false,
+        workspaces = {
+          "6", "7", "8", "9", '10'
+        }
+      },
+    }
+  },
+  {
+    name = "only_home",
+    configs = {
+      {
+        name = "home",
+        identifier = {
+          key = "serial",
+          value = "89C77H4",
+        },
+        output = nil,
+        mode = "2560x1440@143.97",
+        pos = "0x0",
+        scale = 1,
+        disabled = false,
+        workspaces = {
+          "1", "2", "3", "4", "5"
+        }
+      }
     }
   },
   {
@@ -62,10 +118,10 @@ return {
         name = "home",
         identifier = {
           key = "serial",
-          value = "CC2H423400262",
+          value = "89C77H4",
         },
         output = nil,
-        mode = "highrr",
+        mode = "2560x1440@143.97",
         pos = "0x0",
         scale = 1,
         disabled = false,

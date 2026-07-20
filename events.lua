@@ -10,7 +10,11 @@ end)
 
 hl.on("config.reloaded", function()
   mon.runupdates()
-  hl.timer(function()
-    hl.exec_cmd("omarchy-restart-waybar")
-  end, { type = "oneshot", timeout = 200 })
+  hl.exec_cmd(
+    "quickshell kill -c ~/.config/quickshell/jimallen"
+  )
+  hl.exec_cmd(
+    "uwsm-app -- quickshell -c ~/.config/quickshell/jimallen"
+  )
+  hl.exec_cmd("/home/zion/.config/hypr/scripts/lid_switch.sh")
 end)
